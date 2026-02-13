@@ -1,50 +1,60 @@
+# GENERAR CLAVES SSH
 
 
-# COMO GENERAR SSH
+## ¿Qué es SSH?
 
-![](https://raw.githubusercontent.com/IvetteCh/PVT_install/main/imagenes/conexion-ssh-600x240.gif)
+SSH es un protocolo seguro que Permite conectarte a servidores (como GitHub) sin escribir tu contraseña cada vez. Usa un par de claves: una privada (confidencial) y otra pública (que compartes).
 
 
-Vamos a crear un par de llaves rsa una publica y una privada para que puedan conectarse mediante ssh a un servidor sin tener que estar escribiendo continuamente la clave.
+## Pasos para generar claves SSH
 
--  Descargar el ssh server
-  
-    ### sudo apt install openssh-server
+### 1) Generar el par de claves
 
--  El comando cd .ssh , cambiará tu ubicación actual a «ssh».
-  
-    ### cd .ssh/
+En tu terminal, ejecuta:
 
-- Este comando se usa para listar todos los archivos y directorios.
-  
-    ### ls
+```sh
+ssh-keygen -t ed25519 -C "tu_correo@gmail.com"
+```
 
-- Por medio de este comando podemos crear un par de claves publica y privada 
-   
-    ### ssh-keygen
+Reemplaza `tu_correo@gmail.com` con tu correo real. Presiona **Enter** en todas las preguntas para usar los valores por defecto.
 
-  por defecto se guarda en un archivo id_rsa pero podemos usar otro archivo si queremos le damos enter y despues escribir una contraseña que se podria dejar en blanco pero es muy recomendable para que se cifre el contenido de la clave privida.
+### 2) Verificar que se generaron
 
-- Volvemos a colocar el comando ls 
+```sh
+ls ~/.ssh/
+```
 
-   ### ls
+Deberías ver dos archivos:
+- `id_ed25519` (clave privada - NUNCA la compartas)
+- `id_ed25519.pub` (clave pública - esto sí lo usarás)
 
-  Donde nos genero dos archivos uno llamado id_rsa y otro id_rsa.pub en el archivo punto pub es el que se va a usar para subir al servidor
+### 3) Copiar tu clave pública
 
-- Por medio de este comando podemos examinar el contenido de este archivo
+```sh
+cat ~/.ssh/id_ed25519.pub
+```
 
-    ### cat id_rsa.pub
+**Copia TODA la salida** (desde `ssh-ed25519` hasta tu correo).
 
-  Lo que contiene es un conjunto de caracteres que es básicamente nuetra clave pública y tambien la palabra ssh y el nombre de usuario en el ordenador
+## Agregar la clave pública a GitHub
 
-- Luego enviar a la máquina en la que este iniciando sesión en este caso usaremos GITHUB
+### 1) Ve a GitHub
 
-    ### GITHUB 
+- Abre https://github.com/settings/ssh/new
 
-- Darle click en el usuario 
-- Buscar settings y darle click
-- En la parte izquierda darle click en SSH and GPG keys
-- Darle click en New SSH key 
-- Te mostrara una nueva ventana 
-- En la parte title(titulo) es darle un nombre significativo
-- En la parte key (llave) es pegar el contenido del archivo de la clave pública tal cual lo pegamos
+### 2) Agrega la clave SSH
+
+- **Title**: Dale un nombre (ej: "Mi SSH")
+- **Key**: Pega lo que copiaste en el paso anterior
+- Haz clic en **"Add SSH key"**
+
+### 3) Verifica que funciona
+
+En tu terminal:
+
+```sh
+ssh -T git@github.com
+```
+
+Si sale algo como "Hi! You've successfully authenticated...", ¡está listo!
+
